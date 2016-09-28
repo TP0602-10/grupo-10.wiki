@@ -1,2 +1,2 @@
 ### Modelo de Vistas
-![](https://github.com/TP0602-10/grupo-10/tree/master/img/diagrama-de-clases-vistas.png)
+![](https://drive.google.com/open?id=0B-JlTIJKrAAwOVFNaUVmakdQd0E)
