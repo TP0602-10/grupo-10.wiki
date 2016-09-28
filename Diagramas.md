@@ -3,3 +3,5 @@
 
 ### Diagrama de Controladores
 ![](https://github.com/TP0602-10/grupo-10/blob/master/img/diagrama-de-clases-controladores.png)
+
+### Diagrama del Modelo
