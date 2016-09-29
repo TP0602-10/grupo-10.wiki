@@ -23,5 +23,12 @@ Representa el tablero principal del juego. Contiene una lista de objetos del tip
 Clase abstracta que representa una celda en el juego. Contiene un mapa con su contenido representado por la clase **Content**. Es extendida por las clases **ImmutableCell** y **MutableCell** que representan celdas cuyo contenido no puede variar o puede aceptar cambios respectivamente. Contienen el metodo _isContentEditable()_ que permite ver en cada caso con que tipo de celda estamos trabajando.
 
 **Content:**
-Clase abstracta que representa el contenido de una celda en el tablero o cuadricula. Funciona como contenedor de un valor genérico (numero, cadena de caracteres, colores, formas, imágenes, etc.). El valor queda almacenado en un atributo del tipo genérico T. Mediante el atributo _tag_ se identifica a cada contenido -su nombre-, como por ejemplo color, numero, etc.
+Clase abstracta que representa el contenido de una celda en el tablero o cuadricula. Funciona como contenedor de un valor genérico (numero, cadena de caracteres, colores, formas, imágenes, etc.). El valor queda almacenado en un atributo del tipo genérico T. Mediante el atributo _tag_ se identifica a cada contenido -su nombre-, como por ejemplo color, numero, etc. Al igual que la clase **Cell**, es extendida por **ImmutableContent** y **MutableContent** que representan contenidos cuyo valor no puede variar o puede aceptar cambios respectivamente.
 
+**GridRule:**
+Se trata de una regla que debe ser satisfecha dentro del tablero del juego. Contiene un parámetro del tipo genérico T que es el tipo de resultado esperado por la clase **RuleOperation** para comparar si se cumple o no con el objetivo mediante el método _doesValueMatchesWithRuleGoal(T)_.
+
+**GridRuleOperation:**
+Clase abstracta. Representa una operación a realizar en un iterador que retorna un resultado que se va acumulando. La operación sabrá también qué contenido de esas células deberá utilizar. El método _perform(...)_ acepta un número ilimitado de argumentos, además del iterador sobre la que se aplicará la operación. Cada operación debe saber cómo utilizar (o no) este argumento.
+
+**GridBuilder:**
