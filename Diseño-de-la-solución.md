@@ -17,3 +17,11 @@ Se encarga de crear el menú para que el usuario seleccione el tipo de juego que
 Esta clase tiene como función establecer la estructura necesaria para llevar adelante el modelo del juego. Se encarga de crear y configurar clases tales como: **Grid**, **Cell**, **Content**, **GridRuleManager**, **GridBuilder** y **GridRule** entre las mas importantes. En resumen, es la clase encargada de generar la forma del juego, sus reglas y condiciones de fin (juego ganado o juego perdido).
 
 **Grid:**
+Representa el tablero principal del juego. Contiene una lista de objetos del tipo **Celda** organizada en filas y columnas. Utiliza el patrón Observer y se le notifica a cada observador suscrito cada vez que un cambio se realiza en la clase **Grid**.
+
+**Cell:**
+Clase abstracta que representa una celda en el juego. Contiene un mapa con su contenido representado por la clase **Content**. Es extendida por las clases **ImmutableCell** y **MutableCell** que representan celdas cuyo contenido no puede variar o puede aceptar cambios respectivamente. Contienen el metodo _isContentEditable()_ que permite ver en cada caso con que tipo de celda estamos trabajando.
+
+**Content:**
+Clase abstracta que representa el contenido de una celda en el tablero o cuadricula. Funciona como contenedor de un valor genérico (numero, cadena de caracteres, colores, formas, imágenes, etc.). El valor queda almacenado en un atributo del tipo genérico T. Mediante el atributo _tag_ se identifica a cada contenido -su nombre-, como por ejemplo color, numero, etc.
+
